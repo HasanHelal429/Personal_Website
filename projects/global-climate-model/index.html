@@ -1,0 +1,158 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> A Year of Weather on a Simulated Earth | Hasan Helal </title> <meta name="author" content="Hasan Helal"> <meta name="description" content="A global atmosphere model started from real weather, run for a year beside what actually happened, then a year past today. Spin the globe to compare them."> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website, UCLA, Physics, Computational Methods"> <meta property="og:site_name" content="Hasan Helal"> <meta property="og:type" content="website"> <meta property="og:title" content="Hasan Helal | A Year of Weather on a Simulated Earth"> <meta property="og:url" content="https://hasanhelal429.github.io/Personal_Website/projects/global-climate-model/"> <meta property="og:description" content="A global atmosphere model started from real weather, run for a year beside what actually happened, then a year past today. Spin the globe to compare them."> <meta property="og:image" content="https://hasanhelal429.github.io/Personal_WebsitePersonal_Pic.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="A Year of Weather on a Simulated Earth"> <meta name="twitter:description" content="A global atmosphere model started from real weather, run for a year beside what actually happened, then a year past today. Spin the globe to compare them."> <meta name="twitter:image" content="https://hasanhelal429.github.io/Personal_WebsitePersonal_Pic.jpg"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/Personal_Website/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/Personal_Website/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/Personal_Website/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://hasanhelal429.github.io/Personal_Website/projects/global-climate-model/"> <script src="/Personal_Website/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/Personal_Website/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/Personal_Website/"> <span class="font-weight-bold">Hasan</span> Helal </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/Personal_Website/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/Personal_Website/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/Personal_Website/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/Personal_Website/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">A Year of Weather on a Simulated Earth</h1> <p class="post-description">A global atmosphere model started from real weather, run for a year beside what actually happened, then a year past today. Spin the globe to compare them.</p> </header> <article> <p>This is a global atmosphere simulation running on a laptop. It starts from the real weather of 26 December 2025, runs for a year, and is compared day by day with what actually happened. A second run starts from the weather of 26 December 2026 and carries on for another year.</p> <iframe src="/Personal_Website/assets/html/climate-globe/index.html" title="Interactive globe of observed and simulated weather" loading="lazy" style="width: 100%; height: 720px; border: 0; border-radius: 8px"></iframe> <div class="caption"> Drag to rotate, scroll to zoom, hover to read a value, and press Play to step through the days. The Data menu switches between observations, the simulation, the difference between them, and the coming year. <a href="/Personal_Website/assets/html/climate-globe/index.html" target="_blank">Open it full screen.</a> </div> <h2 id="what-is-being-simulated">What is being simulated</h2> <p>The atmosphere is divided into columns about 1.9° apart, each with 8 layers. The model moves air according to the fluid equations on a rotating sphere, then adds what happens inside each column: sunlight and infrared radiation, exchange of heat and moisture with land and ocean, turbulence, convection, clouds, rain, snow and sea ice. Nothing tells it to make jet streams or storms. They appear because the tropics receive more sunlight than the poles and the planet rotates.</p> <p>The model itself is <a href="https://github.com/SpeedyWeather/SpeedyWeather.jl" rel="external nofollow noopener" target="_blank">SpeedyWeather.jl</a>, an open-source atmosphere model written in Julia. What I added is the real starting weather, the calibration, the year-long comparison and this globe. The starting winds, temperature, humidity, pressure, sea ice and snow come from NOAA’s Global Forecast System (GFS). Sea temperatures follow observed monthly averages, and CO₂ is held at 425 ppm.</p> <h2 id="how-close-does-it-get">How close does it get?</h2> <p><strong>Weather</strong> stays on track for about a week. Over the mid-latitudes, the simulated pressure pattern is closer to reality than a randomly chosen day from the same season for the first 7 days. After that the storms are in the wrong places, because small errors in the starting state keep growing.</p> <p><strong>Climate</strong> holds up over the whole year:</p> <table> <thead> <tr> <th>Average, 26 Dec 2025 to 25 Dec 2026</th> <th>Simulated</th> <th>GFS</th> </tr> </thead> <tbody> <tr> <td>Surface air temperature (°C)</td> <td>14.6</td> <td>15.0</td> </tr> <tr> <td>Rain and snow (mm per day)</td> <td>3.11</td> <td>2.95</td> </tr> </tbody> </table> <p>The typical error in a location’s annual temperature is 2.1 °C.</p> <p>With its default settings the model ran 3.3 °C too cold and produced too little rain. The ocean was passing too little heat and moisture to the air. I raised that exchange rate and made clouds slightly less reflective, using January to April 2026 for the calibration, so those months are not an independent test. The error in annual temperatures roughly halved.</p> <h2 id="where-it-falls-short">Where it falls short</h2> <ul> <li>Antarctica and the surrounding ocean are about 2.7 °C too warm.</li> <li>Eight layers and a coarse grid blur mountain ranges and small storm systems.</li> <li>There are no ocean currents and no El Niño.</li> <li>The “observed” rain is itself a short forecast by GFS, not a direct measurement.</li> <li>The coming year is <strong>not a forecast</strong>. With fixed CO₂ and average sea temperatures, it shows one plausible year of weather, not what 2027 will be.</li> </ul> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Hasan Helal. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/Personal_Website/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/Personal_Website/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/Personal_Website/assets/al_math/js/mathjax-setup.js"></script> <script src="/Personal_Website/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/Personal_Website/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/Personal_Website/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/Personal_Website/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/Personal_Website/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/Personal_Website/assets/al_img_tools/js/zoom.js"></script> <script defer src="/Personal_Website/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/Personal_Website/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/Personal_Website/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/Personal_Website/";
+    },
+  },{id: "nav-projects",
+          title: "projects",
+          description: "Computational physics projects, organized by field.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/Personal_Website/projects/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "My GitHub profile and a selection of my repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/Personal_Website/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "My CV — education, research experience, and projects. Click the icon above to download the PDF.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/Personal_Website/cv/";
+          },
+        },{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/Personal_Website/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "projects-black-hole-raytracing",
+          title: 'Black-Hole Raytracing',
+          description: "Integrating light paths through the curved spacetime produced by a black hole.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/black-hole-raytracing/";
+            },},{id: "projects-computational-electromagnetics",
+          title: 'Computational Electromagnetics',
+          description: "A 2D finite-difference time-domain (FDTD) solver for the full Maxwell curl equations — CPML absorbing boundaries, a plane-wave source, materials, and near-to-far-field transforms validated against Mie scattering and the Fresnel equations, then pushed into interference, diffraction, and a guided mode.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/computational-electromagnetics/";
+            },},{id: "projects-a-year-of-weather-on-a-simulated-earth",
+          title: 'A Year of Weather on a Simulated Earth',
+          description: "A global atmosphere model started from real weather, run for a year beside what actually happened, then a year past today. Spin the globe to compare them.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/global-climate-model/";
+            },},{id: "projects-magnetostatics",
+          title: 'Magnetostatics',
+          description: "The magnetic field of currents and coils, solved two independent ways and checked against theory, then fed into a relativistic Boris pusher — cyclotron orbits, a magnetic mirror and its loss cone, a magnetic cusp, and a toroidal (tokamak-style) coil ring.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/magnetostatics/";
+            },},{id: "projects-radiation-from-moving-charges",
+          title: 'Radiation from Moving Charges',
+          description: "The exact Liénard–Wiechert fields of accelerating point charges on the GPU — dipole radiation, array factors, relativistic beaming, a scattering encounter, and a self-consistent radiative inspiral where charges move under each other's retarded fields.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/radiation-moving-charges/";
+            },},{id: "projects-relativistic-hydrodynamics",
+          title: 'Relativistic Hydrodynamics',
+          description: "A GPU conservative finite-volume solver for relativistic fluid on a fixed black-hole background — validated on flat spacetime, then Schwarzschild accretion, then Kerr orbits and accretion tori, with the near-horizon instability still open.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/relativistic-hydrodynamics/";
+            },},{id: "projects-stationary-states-of-the-schrödinger-equation",
+          title: 'Stationary States of the Schrödinger Equation',
+          description: "How quantum mechanics actually starts — solving the time-independent Schrödinger equation for the energy eigenstates. The three problems with exact answers, then everything else by putting the Hamiltonian on a grid and diagonalizing — superpositions and revivals, tunnelling splittings, quasi-bound decay, and how a spectrum shifts in a field.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/stationary-states/";
+            },},{id: "projects-tidal-disruption-of-a-star",
+          title: 'Tidal Disruption of a Star',
+          description: "A self-gravitating SPH star, built from a Lane-Emden polytrope, torn apart by a black hole's tidal field.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/tidal-disruption/";
+            },},{id: "projects-wavepacket-dynamics",
+          title: 'Wavepacket Dynamics',
+          description: "The time-dependent Schrödinger equation by split-step Fourier — one dimension-generic solver watching wavefunctions actually move: a packet tunnelling through a barrier it shouldn't clear, interference building at a double slit, a bound electron sloshing in 3D, and how you run an open scattering problem on a finite grid.",
+          section: "Projects",handler: () => {
+              window.location.href = "/Personal_Website/projects/wavepacket-dynamics/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/Personal_Website/assets/pdf/Hasan_Helal_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%68%61%73%61%6E%68%34%32%39@%67.%75%63%6C%61.%65%64%75", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/HasanHelal429", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/hasan-helal-5ba808344", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/Personal_Website/assets/al_search/js/shortcut-key.js"></script> </body> </html>

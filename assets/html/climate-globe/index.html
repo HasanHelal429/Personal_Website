@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulated and observed weather globe</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0f12;
+        color: #e8e8e6;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+      }
+      select,
+      button {
+        background: #1c2027;
+        color: inherit;
+        border: 1px solid #3a404a;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        min-width: 64px;
+      }
+      #stage {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+      }
+      canvas#globe {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+      }
+      #date {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      #note {
+        color: #ffb38a;
+      }
+      #readout {
+        position: absolute;
+        left: 12px;
+        bottom: 8px;
+        min-height: 1.2em;
+      }
+      #day {
+        flex: 1;
+        min-width: 220px;
+      }
+      #bar {
+        width: 260px;
+        height: 12px;
+        border-radius: 3px;
+      }
+      footer {
+        text-align: center;
+        color: #8b9099;
+        font-size: 12px;
+        padding: 0 8px 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <label
+        >Data
+        <select id="source">
+          <option value="obs">Observed, past year</option>
+          <option value="sim">Simulated, past year</option>
+          <option value="diff">Simulated minus observed</option>
+          <option value="future">Simulated, coming year</option>
+        </select>
+      </label>
+      <label
+        >Show
+        <select id="variable">
+          <option value="temp">Surface air temperature</option>
+          <option value="rain">Rain and snow</option>
+          <option value="pres">Sea-level pressure</option>
+          <option value="cloud">Cloud cover</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="isobars" checked /> Pressure lines</label>
+      <span id="date"></span>
+      <span id="note"></span>
+    </div>
+    <div id="stage">
+      <canvas id="globe" aria-label="Rotatable globe showing daily weather"></canvas>
+      <div id="readout"></div>
+    </div>
+    <div class="row">
+      <button id="play">Play</button>
+      <input type="range" id="day" min="0" value="0" aria-label="Day" />
+    </div>
+    <div class="row"><span id="lo"></span><canvas id="bar" width="256" height="1"></canvas><span id="hi"></span></div>
+    <footer>
+      Observations: NOAA GFS analyses. Simulation: SpeedyWeather.jl at about 1.9 degrees, 8 layers. The coming year is a model experiment, not a
+      forecast.
+    </footer>
+
+    <script src="data/meta.js"></script>
+    <script src="globe.js"></script>
+  </body>
+</html>
