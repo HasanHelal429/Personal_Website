@@ -62,6 +62,29 @@ that exchange rate and made clouds slightly less reflective, using January to
 April 2026 for the calibration, so those months are not an independent test.
 The error in annual temperatures roughly halved.
 
+## Hadley cells and jet streams
+
+Sunlight heats the tropics most, so air rises there, moves toward the poles high
+up, sinks in the subtropics and returns along the ground. These loops are the
+Hadley cells. Below is a north-to-south slice through the atmosphere, averaged
+around the whole globe, with dots carried by the simulated and observed winds.
+
+<iframe
+  src="{{ '/assets/html/climate-hadley/index.html' | relative_url }}"
+  title="Animated cross-section of the Hadley cells and jet streams"
+  loading="lazy"
+  style="width: 100%; height: 820px; border: 0; border-radius: 8px"
+></iframe>
+
+<div class="caption">
+    Watch the tropical loops swap direction between January and July. Drag the slider to hold one month. <a href="{{ '/assets/html/climate-hadley/index.html' | relative_url }}" target="_blank">Open it full screen.</a>
+</div>
+
+The model finds the loops and moves them with the seasons, but its tropical
+circulation is only about half as strong as observed. Its northern winter jet
+stream also sits too far north. This view comes from a separate run on a coarser
+grid, about 3.8°, and the observed winds are 72 snapshots spread through 2026.
+
 ## Where it falls short
 
 - Antarctica and the surrounding ocean are about 2.7 °C too warm.
