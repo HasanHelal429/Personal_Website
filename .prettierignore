@@ -8,3 +8,4 @@ _posts/2015-10-20-math.md
 _data/citations.yml
 # generated data for the climate globe
 assets/html/climate-globe/data/**
+assets/html/climate-hadley/data.js

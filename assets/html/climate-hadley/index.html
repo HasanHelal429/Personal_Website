@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Hadley cells: a slice through the atmosphere</title>
+<style>
+  body {
+    margin: 0;
+    background: #0d0f14;
+    color: #e6e8ee;
+    font:
+      14px system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 14px 0 4px;
+  }
+  canvas {
+    width: 100%;
+    display: block;
+  }
+  .bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .bar input {
+    flex: 1;
+  }
+  button {
+    background: #1b1f29;
+    color: inherit;
+    border: 1px solid #333a48;
+    border-radius: 4px;
+    padding: 6px 16px;
+    cursor: pointer;
+  }
+  p {
+    color: #9aa0ad;
+    line-height: 1.5;
+  }
+</style>
+<main>
+  <div class="bar">
+    <button id="play">Pause months</button><input id="month" type="range" min="0" max="11" value="0" /><b id="name" style="width: 110px"></b>
+  </div>
+  <h2>Simulated</h2>
+  <canvas id="sim" width="1000" height="340"></canvas>
+  <h2>Observed (NOAA GFS)</h2>
+  <canvas id="obs" width="1000" height="340"></canvas>
+  <p>
+    A north-to-south slice of the atmosphere, averaged around the whole globe. The dots are carried by the north-south and up-down wind: watch air
+    rise near the equator, move poleward high up, sink in the subtropics and return near the ground. Those loops are the Hadley cells. Shading shows
+    wind blowing through the slice: <span style="color: #f0a060">orange from the west</span> (the jet streams),
+    <span style="color: #6fa8ff">blue from the east</span> (the trade winds). Vertical motion is hugely exaggerated: the slice is 20,000 km wide and
+    about 16 km tall. 2026 data.
+  </p>
+</main>
+<script src="data.js"></script>
+<script src="hadley.js"></script>
