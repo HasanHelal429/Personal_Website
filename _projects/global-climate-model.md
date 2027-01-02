@@ -73,7 +73,7 @@ around the whole globe, with dots carried by the simulated and observed winds.
   src="{{ '/assets/html/climate-hadley/index.html' | relative_url }}"
   title="Animated cross-section of the Hadley cells and jet streams"
   loading="lazy"
-  style="width: 100%; height: 820px; border: 0; border-radius: 8px"
+  style="width: 100%; height: 870px; border: 0; border-radius: 8px"
 ></iframe>
 
 <div class="caption">
